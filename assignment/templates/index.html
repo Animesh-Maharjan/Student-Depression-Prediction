@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Depression Prediction API</h1>
+            <p class="subtitle">A machine learning approach to mental health screening</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Depression Prediction</h2>
+                <p>Enter student data to predict depression risk.</p>
+                
+                <form id="prediction-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="Gender">Gender</label>
+                            <select id="Gender" name="Gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Age">Age</label>
+                            <input type="number" id="Age" name="Age" value="20.0" step="0.1" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="City">City</label>
+                            <input type="text" id="City" name="City" value="Urban" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Profession">Profession</label>
+                            <input type="text" id="Profession" name="Profession" value="Student" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Academic_Pressure">Academic Pressure (0-10)</label>
+                            <input type="range" id="Academic_Pressure" name="Academic_Pressure" value="3.5" min="0" max="10" step="0.1" oninput="this.nextElementSibling.value = this.value">
+                            <output>3.5</output>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Work_Pressure">Work Pressure (0-10)</label>
+                            <input type="range" id="Work_Pressure" name="Work_Pressure" value="2.0" min="0" max="10" step="0.1" oninput="this.nextElementSibling.value = this.value">
+                            <output>2.0</output>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="CGPA">CGPA</label>
+                            <input type="number" id="CGPA" name="CGPA" value="7.8" step="0.1" min="0" max="10" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Study_Satisfaction">Study Satisfaction (0-10)</label>
+                            <input type="range" id="Study_Satisfaction" name="Study_Satisfaction" value="4.0" min="0" max="10" step="0.1" oninput="this.nextElementSibling.value = this.value">
+                            <output>4.0</output>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Job_Satisfaction">Job Satisfaction (0-10)</label>
+                            <input type="range" id="Job_Satisfaction" name="Job_Satisfaction" value="3.5" min="0" max="10" step="0.1" oninput="this.nextElementSibling.value = this.value">
+                            <output>3.5</output>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Sleep_Duration">Sleep Duration</label>
+                            <select id="Sleep_Duration" name="Sleep_Duration" required>
+                                <option value="Less than 5 hours">Less than 5 hours</option>
+                                <option value="5-6 hours">5-6 hours</option>
+                                <option value="6-8 hours" selected>6-8 hours</option>
+                                <option value="More than 8 hours">More than 8 hours</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Dietary_Habits">Dietary Habits</label>
+                            <select id="Dietary_Habits" name="Dietary_Habits" required>
+                                <option value="Unhealthy">Unhealthy</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Balanced" selected>Balanced</option>
+                                <option value="Healthy">Healthy</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Degree">Degree</label>
+                            <input type="text" id="Degree" name="Degree" value="BSc" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Have_you_ever_had_suicidal_thoughts">Suicidal Thoughts?</label>
+                            <select id="Have_you_ever_had_suicidal_thoughts" name="Have_you_ever_had_suicidal_thoughts" required>
+                                <option value="No" selected>No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Work_Study_Hours">Work/Study Hours</label>
+                            <input type="number" id="Work_Study_Hours" name="Work_Study_Hours" value="6.0" step="0.1" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Financial_Stress">Financial Stress (0-10)</label>
+                            <input type="range" id="Financial_Stress" name="Financial_Stress" value="2.5" min="0" max="10" step="0.1" oninput="this.nextElementSibling.value = this.value">
+                            <output>2.5</output>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Family_History_of_Mental_Illness">Family History of Mental Illness</label>
+                            <select id="Family_History_of_Mental_Illness" name="Family_History_of_Mental_Illness" required>
+                                <option value="No" selected>No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="predict-btn">Predict</button>
+                        <button type="reset" id="reset-btn">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card result-card" id="result-card" style="display: none;">
+                <h2>Prediction Result</h2>
+                <div id="result" class="result-content">
+                    <!-- Results will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Depression Prediction API | <a href="/docs" target="_blank">API Documentation</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('prediction-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Convert numeric fields
+            data.Age = parseFloat(data.Age);
+            data.Academic_Pressure = parseFloat(data.Academic_Pressure);
+            data.Work_Pressure = parseFloat(data.Work_Pressure);
+            data.CGPA = parseFloat(data.CGPA);
+            data.Study_Satisfaction = parseFloat(data.Study_Satisfaction);
+            data.Job_Satisfaction = parseFloat(data.Job_Satisfaction);
+            data.Work_Study_Hours = parseFloat(data.Work_Study_Hours);
+            data.Financial_Stress = parseFloat(data.Financial_Stress);
+            
+            try {
+                document.getElementById('predict-btn').disabled = true;
+                document.getElementById('predict-btn').innerHTML = 'Predicting...';
+                
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.detail || 'Prediction failed');
+                }
+                
+                const result = await response.json();
+                const resultCard = document.getElementById('result-card');
+                resultCard.style.display = 'block';
+                
+                const depression = result.depression_prediction === 1;
+                const probability = (result.depression_probability * 100).toFixed(2);
+                
+                let riskLevel;
+                let riskClass;
+                
+                if (probability < 25) {
+                    riskLevel = "Low Risk";
+                    riskClass = "risk-low";
+                } else if (probability < 50) {
+                    riskLevel = "Moderate Risk";
+                    riskClass = "risk-moderate";
+                } else if (probability < 75) {
+                    riskLevel = "High Risk";
+                    riskClass = "risk-high";
+                } else {
+                    riskLevel = "Very High Risk";
+                    riskClass = "risk-very-high";
+                }
+                
+                document.getElementById('result').innerHTML = `
+                    <div class="result-summary ${depression ? 'depression-positive' : 'depression-negative'}">
+                        <div class="prediction-text">
+                            <h3>${depression ? 'Depression Detected' : 'No Depression Detected'}</h3>
+                            <p class="risk-level ${riskClass}">${riskLevel}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="result-details">
+                        <div class="probability-bar">
+                            <div class="probability-label">Depression Probability</div>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: ${probability}%"></div>
+                            </div>
+                            <div class="probability-value">${probability}%</div>
+                        </div>
+                        
+                        <div class="additional-info">
+                            <p><strong>Model Run ID:</strong> ${result.model_run_id}</p>
+                            <p><strong>Prediction Time:</strong> ${result.prediction_time}</p>
+                        </div>
+                        
+                        <div class="recommendation">
+                            ${depression ? 
+                                `<p><strong>Recommendation:</strong> This result suggests potential depression symptoms. 
+                                Please consider consulting with a mental health professional for a proper evaluation.</p>` :
+                                `<p><strong>Recommendation:</strong> Based on the provided data, depression risk is relatively low. 
+                                Continue maintaining good mental health practices.</p>`
+                            }
+                        </div>
+                    </div>
+                `;
+                
+                // Scroll to results
+                resultCard.scrollIntoView({ behavior: 'smooth' });
+                
+            } catch (error) {
+                document.getElementById('result-card').style.display = 'block';
+                document.getElementById('result').innerHTML = `
+                    <div class="error-message">
+                        <h3>Error</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                document.getElementById('predict-btn').disabled = false;
+                document.getElementById('predict-btn').innerHTML = 'Predict';
+            }
+        });
+    </script>
+</body>
+</html>
